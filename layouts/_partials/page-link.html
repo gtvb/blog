@@ -1,0 +1,6 @@
+{{- /* Link to a page, marked with its language when it isn't the current one. */ -}}
+{{- if eq .Language.Name site.Language.Name -}}
+<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+{{- else -}}
+<a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Title }}</a> <span class="muted">({{ .Language.Name }})</span>
+{{- end -}}

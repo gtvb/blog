@@ -35,7 +35,7 @@ h4 { font-size: 1em; }
   gap: 0 2ch;
   margin-bottom: 3rem;
 }
-.site-header nav { display: flex; gap: 2ch; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 2ch; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
 .site-title { font-weight: bold; }

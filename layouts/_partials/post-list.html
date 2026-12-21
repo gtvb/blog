@@ -3,10 +3,10 @@
   {{- range . }}
   <li>
     <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span>{{ partial "page-link.html" . }}</span>
   </li>
   {{- end }}
 </ul>
 {{- else }}
-<p class="muted">Nothing here yet.</p>
+<p class="muted">{{ T "empty" }}</p>
 {{- end }}

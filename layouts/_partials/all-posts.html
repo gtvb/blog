@@ -1,0 +1,20 @@
+{{- /* Posts under a section or term, plus those from other languages that have
+       no translation in the current one. Takes the page's path. */ -}}
+{{- $path := . -}}
+{{- $lang := site.Language.Name -}}
+{{- $posts := slice -}}
+{{- range hugo.Sites -}}
+  {{- $current := eq .Language.Name $lang -}}
+  {{- with .GetPage $path -}}
+    {{- range .RegularPages -}}
+      {{- $translated := false -}}
+      {{- range .Translations -}}
+        {{- if eq .Language.Name $lang }}{{ $translated = true }}{{ end -}}
+      {{- end -}}
+      {{- if or $current (not $translated) -}}
+        {{- $posts = $posts | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return sort $posts "Date" "desc" -}}

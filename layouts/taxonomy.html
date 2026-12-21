@@ -1,12 +1,30 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
-{{- with .Data.Terms.Alphabetical }}
+{{- /* Terms in this language first; then those used only by untranslated posts. */}}
+{{- $terms := dict }}
+{{- range hugo.Sites }}
+  {{- $current := eq .Language.Name site.Language.Name }}
+  {{- with .GetPage $.Path }}
+    {{- range .Pages }}
+      {{- if or $current (not (isset $terms .Path)) }}
+        {{- $terms = merge $terms (dict .Path .) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- $items := slice }}
+{{- range $path, $term := $terms }}
+  {{- with partial "all-posts.html" $path }}
+    {{- $items = $items | append (dict "page" $term "count" (len .)) }}
+  {{- end }}
+{{- end }}
+{{- with $items }}
 <ul>
-  {{- range . }}
-  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a> <span class="muted">({{ .Count }})</span></li>
+  {{- range sort . "page.Title" }}
+  <li>{{ partial "page-link.html" .page }} <span class="muted">({{ .count }})</span></li>
   {{- end }}
 </ul>
 {{- else }}
-<p class="muted">Nothing here yet.</p>
+<p class="muted">{{ T "empty" }}</p>
 {{- end }}
 {{ end }}

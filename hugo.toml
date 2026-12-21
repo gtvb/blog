@@ -1,10 +1,10 @@
 baseURL = "https://gtvb.github.io/blog/"
-locale = "en"
 title = "Gabriel Tiso"
+defaultContentLanguage = "en"
 enableRobotsTXT = true
+removePathAccents = true
 
 [params]
-  description = "Here you'll find explanations to various topics on the broad and ever-growing software world. If I want to know how something works, I'll try to write it here."
   dateFormat = "2006-01-02"
 
 [taxonomies]
@@ -13,20 +13,54 @@ enableRobotsTXT = true
 [permalinks.page]
   posts = "/posts/:slug/"
 
-[[menus.main]]
-  name = "Posts"
-  pageRef = "/posts"
-  weight = 10
-
-[[menus.main]]
-  name = "Categories"
-  pageRef = "/categories"
-  weight = 20
-
-[[menus.main]]
-  name = "About"
-  pageRef = "/about"
-  weight = 30
-
 [markup.highlight]
   noClasses = false
+
+# English lives at /, Portuguese at /pt/.
+# post.md is English, post.pt.md is Portuguese; either can exist alone.
+
+[languages.en]
+  locale = "en"
+  label = "English"
+  weight = 1
+
+  [languages.en.params]
+    description = "Here you'll find explanations to various topics on software and life in general. If I want to know how something works, I'll try to write it here."
+
+  [[languages.en.menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+
+  [[languages.en.menus.main]]
+    name = "Categories"
+    pageRef = "/categories"
+    weight = 20
+
+  [[languages.en.menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 30
+
+[languages.pt]
+  locale = "pt-BR"
+  label = "Português"
+  weight = 2
+
+  [languages.pt.params]
+    description = "Aqui você encontra explicações sobre assuntos variados de software e da vida no geral. Se eu quiser saber como algo funciona, vou tentar escrever sobre isso aqui."
+
+  [[languages.pt.menus.main]]
+    name = "Posts"
+    pageRef = "/posts"
+    weight = 10
+
+  [[languages.pt.menus.main]]
+    name = "Categorias"
+    pageRef = "/categories"
+    weight = 20
+
+  [[languages.pt.menus.main]]
+    name = "Sobre"
+    pageRef = "/about"
+    weight = 30

@@ -1,0 +1,14 @@
+{{- /* Links to this page in the other languages, or to their home page. */ -}}
+{{- $page := . -}}
+{{- range hugo.Sites -}}
+  {{- $lang := .Language -}}
+  {{- if ne $lang.Name $page.Language.Name -}}
+    {{- $target := .Home -}}
+    {{- if ne $page.Kind "404" -}}
+      {{- range $page.Translations -}}
+        {{- if eq .Language.Name $lang.Name }}{{ $target = . }}{{ end -}}
+      {{- end -}}
+    {{- end }}
+      <a href="{{ $target.RelPermalink }}" hreflang="{{ $lang.Locale }}" lang="{{ $lang.Locale }}" aria-label="{{ $lang.Label }}">{{ $lang.Name }}</a>
+  {{- end -}}
+{{- end -}}

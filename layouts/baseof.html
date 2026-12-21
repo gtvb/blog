@@ -12,6 +12,11 @@
   <meta property="og:description" content="{{ $desc }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- if .IsTranslated }}
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{- end }}
+  {{- end }}
   {{- with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
   {{- end }}
@@ -26,6 +31,7 @@
       {{- range site.Menus.main }}
       <a href="{{ .URL }}">{{ .Name }}</a>
       {{- end }}
+      {{- partial "language-switch.html" . }}
     </nav>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>

@@ -1,4 +1,4 @@
 {{ define "main" }}
 <p class="muted">{{ site.Params.description }}</p>
-{{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+{{ partial "post-list.html" (partial "all-posts.html" "/posts") }}
 {{ end }}

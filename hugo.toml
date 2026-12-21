@@ -24,9 +24,6 @@ removePathAccents = true
   label = "English"
   weight = 1
 
-  [languages.en.params]
-    description = "Here you'll find explanations to various topics on software and life in general. If I want to know how something works, I'll try to write it here."
-
   [[languages.en.menus.main]]
     name = "Posts"
     pageRef = "/posts"
@@ -46,9 +43,6 @@ removePathAccents = true
   locale = "pt-BR"
   label = "Português"
   weight = 2
-
-  [languages.pt.params]
-    description = "Aqui você encontra explicações sobre assuntos variados de software e da vida no geral. Se eu quiser saber como algo funciona, vou tentar escrever sobre isso aqui."
 
   [[languages.pt.menus.main]]
     name = "Posts"

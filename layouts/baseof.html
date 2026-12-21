@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-  {{- $desc := site.Params.description }}
-  {{- if .IsPage }}{{ $desc = .Description | default (.Summary | plainify | htmlUnescape | truncate 160) }}{{ end }}
+  {{- /* Pages describe themselves; everything else uses the About text. */}}
+  {{- $source := cond .IsPage . (site.GetPage "/about") }}
+  {{- $desc := $source.Description | default ($source.Summary | plainify | htmlUnescape | strings.TrimSpace | truncate 160) }}
   <meta name="description" content="{{ $desc }}">
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:description" content="{{ $desc }}">

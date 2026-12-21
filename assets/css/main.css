@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fdfdfc, #161718);
+  --text: light-dark(#222, #dcdcda);
+  --muted: light-dark(#666, #9a9a97);
+  --link: light-dark(#0b57a4, #8ab8ec);
+  --surface: light-dark(#f2f2ef, #212325);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.65 system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+h1, h2, h3 { line-height: 1.25; margin: 2em 0 0.5em; }
+h1 { font-size: 1.75rem; margin-top: 0; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.1rem; }
+img { max-width: 100%; height: auto; }
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 3rem;
+}
+.site-header a { text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header nav { display: flex; gap: 1.25rem; }
+.site-title { color: var(--text); font-weight: 700; }
+
+.muted, time { color: var(--muted); }
+
+.post-list { list-style: none; padding: 0; }
+.post-list li { display: flex; gap: 1.25rem; margin: 0.6rem 0; }
+.post-list time { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--muted);
+  color: var(--muted);
+}
+
+code, pre { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; }
+code { background: var(--surface); padding: 0.15em 0.3em; border-radius: 4px; }
+pre { background: var(--surface); padding: 1rem; border-radius: 6px; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: inherit; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { padding: 0.4rem 0.75rem; border-bottom: 1px solid var(--surface); text-align: left; }
+
+/* Syntax highlighting (Chroma classes) */
+.chroma :is(.c, .c1, .cm, .cs) { color: var(--muted); font-style: italic; }
+.chroma :is(.k, .kc, .kd, .kn, .kr, .kt) { color: light-dark(#8a2c8a, #d39be0); }
+.chroma :is(.s, .s1, .s2, .sb, .se) { color: light-dark(#2f6f35, #9ccc95); }
+.chroma :is(.m, .mi, .mf, .mh) { color: light-dark(#a34a00, #e6ac78); }
+.chroma :is(.nf, .nx.nf) { color: var(--link); }

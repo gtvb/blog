@@ -1,0 +1,12 @@
+{{- with . }}
+<ul class="post-list">
+  {{- range . }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.dateFormat }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="muted">Nothing here yet.</p>
+{{- end }}

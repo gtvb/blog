@@ -1,6 +1,6 @@
 baseURL = "https://gtvb.github.io/blog/"
 locale = "en"
-title = "Gt logs"
+title = "Gabriel Tiso"
 enableRobotsTXT = true
 
 [params]

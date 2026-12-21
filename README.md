@@ -1,4 +1,4 @@
-# Gt logs
+# Gabriel Tiso
 
 My personal blog: a place to write about how things work, mostly in software.
 

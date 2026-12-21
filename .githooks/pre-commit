@@ -1,0 +1,20 @@
+#!/bin/sh
+# The About page exists in English and Portuguese: both must change together.
+
+en=content/about.md
+pt=content/about.pt.md
+
+changed() { ! git diff --cached --quiet -- "$1"; }
+
+if changed "$en" && ! changed "$pt"; then
+  edited=$en missing=$pt
+elif changed "$pt" && ! changed "$en"; then
+  edited=$pt missing=$en
+else
+  exit 0
+fi
+
+echo "$edited changed, but $missing did not." >&2
+echo "Update $missing and stage it too (or ask Claude to sync the About page)." >&2
+echo "If no translation change is needed, commit with --no-verify." >&2
+exit 1
